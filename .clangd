@@ -1,0 +1,27 @@
+CompileFlags:
+  CompilationDatabase: build
+  Add:
+    - -Iinclude
+    - -Iinclude/vtr_exact
+    - -std=c++20
+  Remove:
+    - -W*
+    - -w
+
+Diagnostics:
+  UnusedIncludes: Strict
+  MissingIncludes: Strict
+
+Index:
+  Background: Build
+
+InlayHints:
+  Enabled: Yes
+  ParameterNames: Yes
+  DeducedTypes: Yes
+
+Hover:
+  ShowAKA: Yes
+
+Completion:
+  AllScopes: Yes

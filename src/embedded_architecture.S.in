@@ -1,0 +1,16 @@
+/* CMake configure_file 模板：把 zstd 压缩的 architecture.bin 与可选的
+   压缩 lookahead.bin / 原始校准 CSV 嵌入 .rodata。符号 *_start / *_end 供 C++ 用非拥有 span 访问。 */
+
+.section .rodata
+
+.balign 16
+.global vtr_exact_architecture_start
+.global vtr_exact_architecture_end
+vtr_exact_architecture_start:
+    .incbin "@VTR_EXACT_ARCHITECTURE_BLOB@"
+vtr_exact_architecture_end:
+
+@VTR_EXACT_LOOKAHEAD_SECTION@
+@VTR_EXACT_CALIBRATION_CSV_SECTION@
+
+.section .note.GNU-stack,"",@progbits
